@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.hadeer.domain.entity.PhotoModel
 import com.hadeer.photogalleryapplication.R
 import com.hadeer.photogalleryapplication.databinding.ImageItemBinding
@@ -21,7 +22,6 @@ ListAdapter<PhotoModel , ImagesAdaptor.PhotoViewModel>(PhotosListDiffCallback())
     class PhotoViewModel(val binding : ImageItemBinding):RecyclerView.ViewHolder(binding.root){
         val imageView = binding.imageRes
         //the perfect place for OnClick Handling to create ClickListener to RecyclerView
-//        val text = binding.imagTextDesc
         fun bind(itemData: PhotoModel?, clickListener: PhotosClickListener) {
             imageView.setOnClickListener {
                 itemData.let {
@@ -43,6 +43,11 @@ ListAdapter<PhotoModel , ImagesAdaptor.PhotoViewModel>(PhotosListDiffCallback())
         val context = holder.itemView.context
         Glide.with(context)
             .load(itemData.url)
+            .apply(
+                RequestOptions()
+                .placeholder(R.drawable.loading_animation)
+                .error(R.drawable.error_img)
+            )
             .override(200,100)
             .into(holder.imageView)
         holder.imageView.contentDescription = itemData.alt
