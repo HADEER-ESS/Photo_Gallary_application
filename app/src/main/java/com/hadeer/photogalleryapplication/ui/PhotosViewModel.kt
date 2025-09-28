@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.map
 import androidx.lifecycle.viewModelScope
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.hadeer.data.remote.AppDataBase
 import com.hadeer.data.repoimpl.PhotoDao
 import com.hadeer.domain.NetworkResponse
@@ -17,6 +18,7 @@ import com.hadeer.domain.entity.PhotoModel
 import com.hadeer.domain.entity.toMap
 import com.hadeer.domain.repo.PhotosRepo
 import com.hadeer.domain.usecase.PhotoUseCase
+import com.hadeer.photogalleryapplication.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import jakarta.inject.Inject

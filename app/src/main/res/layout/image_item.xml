@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--<layout>-->
+<!--    <data>-->
+<!--        <variable-->
+<!--            name=""-->
+<!--            type="" />-->
+<!--    </data>-->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -18,4 +24,36 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         />
+
+    <TextView
+        android:id="@+id/unused_txt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/babylonica"
+        app:layout_constraintTop_toBottomOf="@id/image_res" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chip_chip_g"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:singleLine="true"
+        app:layout_constraintTop_toBottomOf="@id/unused_txt"
+        />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/start_guid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintGuide_begin="@dimen/spacing_normal"
+        android:orientation="vertical"
+        />
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/end_guid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="@dimen/spacing_normal" />
 </androidx.constraintlayout.widget.ConstraintLayout>
+<!--</layout>-->

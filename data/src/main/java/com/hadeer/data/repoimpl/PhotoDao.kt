@@ -13,5 +13,6 @@ interface PhotoDao {
     fun getAllPhotos() : LiveData<List<Photo>>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun cachePhoto(photo: Photo)
+    //vararg => to make a function to take UNKNOWN number of arguments
+    suspend fun cachePhoto(vararg photo: Photo)
 }
